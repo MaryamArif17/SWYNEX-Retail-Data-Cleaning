@@ -43,17 +43,39 @@ The original dataset was preserved throughout the process.
 
 ## ⚙️ Data Cleaning Workflow
 
-```mermaid
-flowchart TD
-    A["Raw Dataset<br/>525 Records"] --> B["Inspect Data"]
-    B --> C["Remove Exact Duplicates"]
-    C --> D["500 Records"]
-    D --> E["Validate Dates & Prices"]
-    E --> F["Standardize Categories"]
-    F --> G["483 Valid Records"]
-    E --> H["17 Quarantined Records"]
-    G --> I["Calculate Revenue"]
-    I --> J["Cleaned Dataset & Quality Log"]
+<div align="center">
+
+**525 Raw Records**
+
+⬇️
+
+**Inspect Dataset & Identify Duplicates**
+
+⬇️
+
+**Remove 25 Exact Duplicate Copies**
+
+⬇️
+
+**500 Records After Deduplication**
+
+⬇️
+
+**Validate Dates & Check Missing Prices**
+
+↙️　　　　　　　　　↘️
+
+**483 Valid Records**　　　 **17 Quarantined Records**
+
+⬇️
+
+**Standardize Categories & Calculate Revenue**
+
+⬇️
+
+**Final Cleaned Dataset + Quality Log**
+
+</div>
 ```
 
 ## 🔍 Cleaning Operations
