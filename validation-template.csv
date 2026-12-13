@@ -1,0 +1,4 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input,483 valid records; 25 duplicate copies removed,483 valid records; 25 duplicate copies removed,PASS,Terminal output and cleaned_transactions.csv
+T02,Missing or empty input,Program should detect missing input and show a clear error,FileNotFoundError when input CSV was renamed,FAIL,Terminal output showing FileNotFoundError
+T03,Constraint violation,Invalid dates and missing prices should be quarantined,17 records quarantined,PASS,quarantined_records.csv and terminal output

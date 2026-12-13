@@ -1,0 +1,13 @@
+DATA QUALITY LOG
+================
+
+Original records: 525
+Duplicate copies removed: 25
+Records after deduplication: 500
+Invalid dates: 10
+Missing unit prices: 8
+Quarantined records: 17
+Valid records: 483
+Returned records: 39
+Non-returned records: 444
+Total revenue: 699180
