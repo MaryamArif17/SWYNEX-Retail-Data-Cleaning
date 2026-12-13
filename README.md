@@ -1,317 +1,157 @@
-# Retail Transaction Data Cleaning & Validation
-
-A Python and Pandas project focused on cleaning, validating, and analysing a simulated retail transaction dataset.
-
-**Internship:** SWYNEX Technologies — Data Analyst Internship  
-**Task:** Task 1 — Clean Transaction Records
-
-## Project Overview
-
-Raw datasets can contain duplicate records, invalid dates, missing values, and inconsistent category labels. These issues can affect the accuracy of data analysis.
-
-The objective of this project was to improve the quality of a simulated retail sales dataset while preserving records that required further review.
-
-## Tools & Technologies
-
-- Python
-- Pandas
-- Visual Studio Code
-- CSV files
-
-## Dataset
-
-The original dataset, `retail-sales-raw.csv`, contains 525 simulated retail transaction records with eight columns:
-
-- `order_id`
-- `date`
-- `region`
-- `category`
-- `quantity`
-- `unit_price`
-- `unit_cost`
-- `returned`
-
-## Data Cleaning Workflow
-
-1. Inspected the dataset structure and records.
-2. Identified exact duplicate rows and repeated order IDs.
-3. Removed exact duplicate copies while retaining the first occurrence.
-4. Converted dates using Pandas date parsing and identified invalid dates.
-5. Identified records with missing unit prices.
-6. Separated records with invalid dates or missing prices into a quarantine file.
-7. Standardized category labels by removing extra spaces and correcting capitalization.
-8. Calculated revenue for valid, non-returned transactions.
-
-## Results
-
-| Metric | Result |
-|---|---:|
-| Original records | 525 |
-| Duplicate copies removed | 25 |
-| Records after deduplication | 500 |
-| Invalid dates | 10 |
-| Missing unit prices | 8 |
-| Quarantined records | 17 |
-| Valid records retained | 483 |
-| Returned records | 39 |
-| Non-returned records | 444 |
-| Total revenue | 699,180 |
-
-One quarantined record contained both an invalid date and a missing unit price. It was counted only once.
-
-### Category Distribution
-
-| Category | Records |
-|---|---:|
-| Electronics | 129 |
-| Home | 125 |
-| Office | 116 |
-| Accessories | 113 |
-
-## Revenue Calculation
-
-Revenue was calculated using:
-
-`Revenue = Quantity × Unit Price`
-
-Only valid transactions with `returned = 0` were included.
-
-**Total revenue: 699,180**
-
-This is revenue, not profit. Unit cost was not deducted.
-
-## Validation & Testing
-
-Three validation cases were documented:
-
-| Test ID | Test Case | Result |
-|---|---|---|
-| T01 | Normal input | PASS |
-| T02 | Missing or empty input | FAIL |
-| T03 | Constraint violation | PASS |
-
-The missing-input test produced a `FileNotFoundError` when the input CSV was temporarily renamed. The current script does not yet handle this error with a custom message.
-
-Actual results are documented in `validation-template.csv`.
-
-## Repository Files
-
-| File | Description |
-|---|---|
-| `clean_transactions.py` | Python cleaning script |
-| `retail-sales-raw.csv` | Original simulated dataset |
-| `cleaned_transactions.csv` | 483 valid records |
-| `quarantined_records.csv` | 17 quarantined records |
-| `quality_log.txt` | Data quality summary |
-| `validation-template.csv` | Validation test results |
-
-## How to Run
-
-### 1. Clone the repository
-
-```bash
-# Retail Transaction Data Cleaning & Validation
-
-A Python and Pandas project focused on cleaning, validating, and analysing a simulated retail transaction dataset.
-
-**Internship:** SWYNEX Technologies — Data Analyst Internship  
-**Task:** Task 1 — Clean Transaction Records
-
-## Project Overview
-
-Raw datasets can contain duplicate records, invalid dates, missing values, and inconsistent category labels. These issues can affect the accuracy of data analysis.
-
-The objective of this project was to improve the quality of a simulated retail sales dataset while preserving records that required further review.
-
-## Tools & Technologies
-
-- Python
-- Pandas
-- Visual Studio Code
-- CSV files
-
-## Dataset
-
-The original dataset, `retail-sales-raw.csv`, contains 525 simulated retail transaction records with eight columns:
-
-- `order_id`
-- `date`
-- `region`
-- `category`
-- `quantity`
-- `unit_price`
-- `unit_cost`
-- `returned`
-
-## Data Cleaning Workflow
-
-1. Inspected the dataset structure and records.
-2. Identified exact duplicate rows and repeated order IDs.
-3. Removed exact duplicate copies while retaining the first occurrence.
-4. Converted dates using Pandas date parsing and identified invalid dates.
-5. Identified records with missing unit prices.
-6. Separated records with invalid dates or missing prices into a quarantine file.
-7. Standardized category labels by removing extra spaces and correcting capitalization.
-8. Calculated revenue for valid, non-returned transactions.
-
-## Results
-
-| Metric | Result |
-|---|---:|
-| Original records | 525 |
-| Duplicate copies removed | 25 |
-| Records after deduplication | 500 |
-| Invalid dates | 10 |
-| Missing unit prices | 8 |
-| Quarantined records | 17 |
-| Valid records retained | 483 |
-| Returned records | 39 |
-| Non-returned records | 444 |
-| Total revenue | 699,180 |
-
-One quarantined record contained both an invalid date and a missing unit price. It was counted only once.
-
-### Category Distribution
-
-| Category | Records |
-|---|---:|
-| Electronics | 129 |
-| Home | 125 |
-| Office | 116 |
-| Accessories | 113 |
-
-## Revenue Calculation
-
-Revenue was calculated using:
-
-`Revenue = Quantity × Unit Price`
-
-Only valid transactions with `returned = 0` were included.
-
-**Total revenue: 699,180**
-
-This is revenue, not profit. Unit cost was not deducted.
-
-## Validation & Testing
-
-Three validation cases were documented:
-
-| Test ID | Test Case | Result |
-|---|---|---|
-| T01 | Normal input | PASS |
-| T02 | Missing or empty input | FAIL |
-| T03 | Constraint violation | PASS |
-
-The missing-input test produced a `FileNotFoundError` when the input CSV was temporarily renamed. The current script does not yet handle this error with a custom message.
-
-Actual results are documented in `validation-template.csv`.
-
-## Repository Files
-
-| File | Description |
-|---|---|
-| `clean_transactions.py` | Python cleaning script |
-| `retail-sales-raw.csv` | Original simulated dataset |
-| `cleaned_transactions.csv` | 483 valid records |
-| `quarantined_records.csv` | 17 quarantined records |
-| `quality_log.txt` | Data quality summary |
-| `validation-template.csv` | Validation test results |
-
-## How to Run
-
-### 1. Clone the repository
-
-```bash
-git clone https://github.com/MaryamArif17/SWYNEX-Retail-Data-Cleaning.git
+# 🧹 Retail Data Cleaning & Quality Analysis
+
+\<p align="center">
+&#x20; \<strong>Turning raw retail transactions into clean, reliable, analysis-ready data.\</strong>
+\</p>
+
+\<p align="center">
+&#x20; \<img src="[https://img.shields.io/badge/Python-3.13-blue?logo=python&logoColor=white](https://img.shields.io/badge/Python-3.13-blue?logo=python\&logoColor=white)" />
+&#x20; \<img src="[https://img.shields.io/badge/Pandas-Data%20Cleaning-150458?logo=pandas&logoColor=white](https://img.shields.io/badge/Pandas-Data%20Cleaning-150458?logo=pandas\&logoColor=white)" />
+&#x20; \<img src="[https://img.shields.io/badge/Project-Data%20Quality-2ea44f](https://img.shields.io/badge/Project-Data%20Quality-2ea44f)" />
+&#x20; \<img src="[https://img.shields.io/badge/Status-Completed-success](https://img.shields.io/badge/Status-Completed-success)" />
+\</p>
+
+---
+
+## 📌 Project Overview
+
+This project focuses on cleaning and validating a simulated retail sales dataset using **Python and Pandas**.
+
+The objective was to identify duplicate records, handle invalid dates, detect missing prices, standardize category labels, and produce reliable datasets for further analysis.
+
+The original dataset was preserved throughout the process.
+
+## 📊 Project at a Glance
+
+| Metric                         |      Result |
+| :----------------------------- | ----------: |
+| Original records               |     **525** |
+| Exact duplicate copies removed |      **25** |
+| Records after deduplication    |     **500** |
+| Valid cleaned records          |     **483** |
+| Quarantined records            |      **17** |
+| Non-returned revenue           | **699,180** |
+
+## 🛠️ Tools & Technologies
+
+- **Python** – Data processing
+- **Pandas** – Data cleaning and validation
+- **CSV** – Dataset storage
+- **GitHub** – Project documentation and version control
+
+## ⚙️ Data Cleaning Workflow
+
+```mermaid
+flowchart TD
+    A["Raw Dataset<br/>525 Records"] --> B["Inspect Data"]
+    B --> C["Remove Exact Duplicates"]
+    C --> D["500 Records"]
+    D --> E["Validate Dates & Prices"]
+    E --> F["Standardize Categories"]
+    F --> G["483 Valid Records"]
+    E --> H["17 Quarantined Records"]
+    G --> I["Calculate Revenue"]
+    I --> J["Cleaned Dataset & Quality Log"]
 ```
 
-### 2. Navigate to the project directory
+## 🔍 Cleaning Operations
+
+| Operation                | Action                                                        |
+| ------------------------ | ------------------------------------------------------------- |
+| Duplicate detection      | Identified and removed 25 exact duplicate copies              |
+| Date validation          | Detected records containing invalid dates                     |
+| Missing values           | Identified missing `unit_price` values                        |
+| Quarantine               | Separated records with invalid dates or missing prices        |
+| Category standardization | Removed extra spaces and standardized category capitalization |
+| Revenue calculation      | Calculated revenue for valid, non-returned transactions       |
+
+## 📈 Category Distribution
+
+| Category    | Records |
+| ----------- | ------: |
+| Electronics |     129 |
+| Home        |     125 |
+| Office      |     116 |
+| Accessories |     113 |
+| **Total**   | **483** |
+
+## 💰 Revenue Calculation
+
+Revenue was calculated using:
+
+```python
+revenue = quantity * unit_price
+```
+
+Only valid, non-returned transactions were included.
+
+**Total revenue: 699,180.00**
+
+*Note: This represents sales revenue, not profit, because costs were not deducted.*
+
+## ✅ Data Validation
+
+Three validation scenarios were documented.
+
+| Test ID | Validation Scenario              | Result |
+| ------- | -------------------------------- | ------ |
+| T01     | Normal input processing          | ✅ PASS |
+| T02     | Missing input file               | ❌ FAIL |
+| T03     | Invalid dates and missing prices | ✅ PASS |
+
+**Known limitation:** The script currently raises a `FileNotFoundError` when the input file is missing instead of displaying a custom error message. This limitation is documented in the validation results.
+
+## 📁 Repository Structure
+
+```text
+SWYNEX-Retail-Data-Cleaning/
+│
+├── clean_transactions.py
+├── retail-sales-raw.csv
+├── cleaned_transactions.csv
+├── quarantined_records.csv
+├── quality_log.txt
+├── validation-template.csv
+└── README.md
+```
+
+## 🚀 How to Run
+
+**1. Clone the repository**
+
+```bash
+git clone <repository-url>
+```
+
+**2. Navigate to the project folder**
 
 ```bash
 cd SWYNEX-Retail-Data-Cleaning
 ```
 
-### 3. Install Pandas
+**3. Install the required library**
 
 ```bash
 pip install pandas
 ```
 
-### 4. Run the script
+**4. Run the script**
 
 ```bash
 python clean_transactions.py
 ```
 
-Keep the original input CSV in the same directory as the Python script.
+The script generates the cleaned dataset, quarantined records, and quality log.
 
-## Assumptions & Limitations
+## 📚 Key Learnings
 
-- Only exact duplicate rows were removed.
-- The first occurrence of each exact duplicate was retained.
-- Records with invalid dates or missing unit prices were quarantined.
-- Returned transactions were retained in the cleaned dataset but excluded from the revenue total.
-- The dataset contains simulated practice data.
-- Custom handling for missing input files is a known limitation.
-
-## Learning Outcomes
-
-Through this project, I practised:
-
-- Data inspection and quality assessment.
-- Data manipulation using Pandas.
-- Duplicate detection and removal.
-- Missing-value and date validation.
-- Data standardization.
-- Data quarantine and validation documentation.
-- Revenue calculation and reproducible workflows.
+- Practical data cleaning with Pandas.
+- Identifying and handling duplicate records.
+- Detecting missing and invalid values.
+- Applying data validation rules.
+- Maintaining data quality and reproducibility.
+- Documenting testing results and limitations.
 
 ---
 
-**Project Focus:** Data Cleaning | Data Validation | Python | Pandas
-```
-
-### 2. Navigate to the project directory
-
-```bash
-cd SWYNEX-Retail-Data-Cleaning
-```
-
-### 3. Install Pandas
-
-```bash
-pip install pandas
-```
-
-### 4. Run the script
-
-```bash
-python clean_transactions.py
-```
-
-Keep the original input CSV in the same directory as the Python script.
-
-## Assumptions & Limitations
-
-- Only exact duplicate rows were removed.
-- The first occurrence of each exact duplicate was retained.
-- Records with invalid dates or missing unit prices were quarantined.
-- Returned transactions were retained in the cleaned dataset but excluded from the revenue total.
-- The dataset contains simulated practice data.
-- Custom handling for missing input files is a known limitation.
-
-## Learning Outcomes
-
-Through this project, I practised:
-
-- Data inspection and quality assessment.
-- Data manipulation using Pandas.
-- Duplicate detection and removal.
-- Missing-value and date validation.
-- Data standardization.
-- Data quarantine and validation documentation.
-- Revenue calculation and reproducible workflows.
-
----
-
-**Project Focus:** Data Cleaning | Data Validation | Python | Pandas
+\<p align="center">   \<strong>Data Analyst Internship | SWYNEX Technologies\</strong>   \<br/>   \<sub>Task 01 — Retail Transaction Data Cleaning\</sub> \</p>
